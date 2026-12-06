@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Inventory</title>
+<link rel="stylesheet" href="admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">L</span>
+      <span>LabCare<small>MULTI-LAB SYSTEM</small></span>
+    </a>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <nav class="side-nav">
+      <a href="index.html" class="nav-link" data-roles="Admin"><span>▦</span> Overview</a>
+      <a href="labs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>▣</span> Laboratories</a>
+      <a href="inventory.html" class="nav-link active" data-roles="Admin,Lab Staff"><span>⚙</span> Inventory</a>
+      <a href="repairs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>🛠</span> Repairs</a>
+      <a href="reports.html" class="nav-link" data-roles="Admin"><span>▤</span> Reports</a>
+    </nav>
+
+    <div class="nav-label">USER PORTAL</div>
+    <nav class="side-nav">
+      <a href="report.html" class="nav-link"><span>＋</span> Report Problem</a>
+      <a href="track.html" class="nav-link"><span>◎</span> Track Complaint</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <strong id="sidebarUserName">Lab Admin</strong>
+          <small id="sidebarUserRole">Admin</small>
+        </div>
+      </div>
+      <button type="button" class="logout-btn logout-trigger">← Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <div class="breadcrumb">LabCare / Inventory</div>
+        <h1>Equipment &amp; Stock</h1>
+      </div>
+      <div class="header-right">
+        <button type="button" id="toggleAddBtn" class="primary-btn">＋ Add Equipment</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top"><span>Total Items</span><div class="stat-icon purple">⚙</div></div>
+        <h3 id="eqTotal">0</h3>
+        <small>Across all labs</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Working</span><div class="stat-icon green">✓</div></div>
+        <h3 id="eqWorking">0</h3>
+        <small>Good condition</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Faulty / Repair</span><div class="stat-icon orange">!</div></div>
+        <h3 id="eqFaulty">0</h3>
+        <small>Needs attention</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Low Stock</span><div class="stat-icon blue">↓</div></div>
+        <h3 id="eqLowStock">0</h3>
+        <small>Below minimum</small>
+      </div>
+    </section>
+
+    <section id="addEquipmentBox" class="collapsible-box" hidden>
+      <div class="panel-header" style="margin-bottom:12px;">
+        <div>
+          <h2>Add New Equipment</h2>
+          <p>Register an equipment item and minimum stock limit.</p>
+        </div>
+        <button type="button" id="closeAddBtn" class="small-btn">✕ Close</button>
+      </div>
+
+      <form id="addEquipmentForm" class="inline-form">
+        <div class="form-field">
+          <label for="eqLab">Laboratory *</label>
+          <select id="eqLab" required>
+            <option value="">Select lab</option>
+            <option>Computer Lab</option>
+            <option>Physics Lab</option>
+            <option>Chemistry Lab</option>
+            <option>Electronics Lab</option>
+            <option>Mechanical Lab</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="eqName">Equipment Name *</label>
+          <input id="eqName" type="text" placeholder="e.g. Digital Multimeter" required>
+        </div>
+        <div class="form-field">
+          <label for="eqCondition">Condition *</label>
+          <select id="eqCondition" required>
+            <option>Working</option>
+            <option>Faulty</option>
+            <option>Under Repair</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="eqStock">Available Stock *</label>
+          <input id="eqStock" type="number" min="0" value="10" required>
+        </div>
+        <div class="form-field">
+          <label for="eqMinStock">Minimum Stock *</label>
+          <input id="eqMinStock" type="number" min="1" value="5" required>
+        </div>
+        <div class="form-field" style="justify-content:flex-end;">
+          <button type="submit" class="primary-btn">Save Item</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="content-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Inventory List</h2>
+          <p>Adjust stock counts or update equipment condition directly.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="eqSearch" placeholder="Search equipment name or ID...">
+        </div>
+        <select id="eqLabFilter">
+          <option value="All">All Laboratories</option>
+          <option>Computer Lab</option>
+          <option>Physics Lab</option>
+          <option>Chemistry Lab</option>
+          <option>Electronics Lab</option>
+          <option>Mechanical Lab</option>
+        </select>
+        <select id="eqCondFilter">
+          <option value="All">All Conditions</option>
+          <option>Working</option>
+          <option>Faulty</option>
+          <option>Under Repair</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Laboratory</th>
+              <th>Equipment</th>
+              <th>Condition</th>
+              <th>Stock</th>
+              <th>Alert</th>
+              <th>Change Status</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 LabCare · College Multi-Lab Support System</span>
+    </footer>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Admin", "Lab Staff"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="inventory.js"></script>
+</body>
+</html>

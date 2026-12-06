@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Repairs</title>
+<link rel="stylesheet" href="admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">L</span>
+      <span>LabCare<small>MULTI-LAB SYSTEM</small></span>
+    </a>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <nav class="side-nav">
+      <a href="index.html" class="nav-link" data-roles="Admin"><span>▦</span> Overview</a>
+      <a href="labs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>▣</span> Laboratories</a>
+      <a href="inventory.html" class="nav-link" data-roles="Admin,Lab Staff"><span>⚙</span> Inventory</a>
+      <a href="repairs.html" class="nav-link active" data-roles="Admin,Lab Staff"><span>🛠</span> Repairs</a>
+      <a href="reports.html" class="nav-link" data-roles="Admin"><span>▤</span> Reports</a>
+    </nav>
+
+    <div class="nav-label">USER PORTAL</div>
+    <nav class="side-nav">
+      <a href="report.html" class="nav-link"><span>＋</span> Report Problem</a>
+      <a href="track.html" class="nav-link"><span>◎</span> Track Complaint</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <strong id="sidebarUserName">Lab Admin</strong>
+          <small id="sidebarUserRole">Admin</small>
+        </div>
+      </div>
+      <button type="button" class="logout-btn logout-trigger">← Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <div class="breadcrumb">LabCare / Repairs</div>
+        <h1>Repair &amp; Maintenance</h1>
+      </div>
+      <div class="header-right">
+        <button type="button" id="toggleRepairBtn" class="primary-btn">＋ Log Repair</button>
+      </div>
+    </header>
+
+    <section id="repairFormBox" class="collapsible-box" hidden>
+      <div class="panel-header" style="margin-bottom:12px;">
+        <div>
+          <h2>Record Repair Work</h2>
+          <p>Log maintenance details and optionally resolve the linked complaint.</p>
+        </div>
+        <button type="button" id="closeRepairBtn" class="small-btn">✕ Close</button>
+      </div>
+
+      <form id="repairForm">
+        <div class="inline-form">
+          <div class="form-field">
+            <label for="repComplaintId">Linked Complaint</label>
+            <select id="repComplaintId">
+              <option value="">General Maintenance</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="repLab">Laboratory *</label>
+            <select id="repLab" required>
+              <option value="">Select lab</option>
+              <option>Computer Lab</option>
+              <option>Physics Lab</option>
+              <option>Chemistry Lab</option>
+              <option>Electronics Lab</option>
+              <option>Mechanical Lab</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="repEquipment">Equipment *</label>
+            <input id="repEquipment" type="text" placeholder="e.g. Desktop PC #14" required>
+          </div>
+          <div class="form-field">
+            <label for="repTech">Technician *</label>
+            <input id="repTech" type="text" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+          <div class="form-field">
+            <label for="repCost">Cost (₹)</label>
+            <input id="repCost" type="number" min="0" value="0">
+          </div>
+          <div class="form-field">
+            <label for="repDate">Repair Date *</label>
+            <input id="repDate" type="date" required>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom:14px;">
+          <label for="repAction">Work Done *</label>
+          <textarea id="repAction" rows="2" placeholder="Describe parts replaced or repair steps..." required></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="markResolved" checked>
+            Mark linked complaint as <strong>Resolved</strong>
+          </label>
+          <button type="submit" class="primary-btn">✓ Save Repair</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="content-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Repair History</h2>
+          <p>Completed repairs and maintenance records.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="repSearch" placeholder="Search equipment, technician, or ID...">
+        </div>
+        <select id="repLabFilter">
+          <option value="All">All Laboratories</option>
+          <option>Computer Lab</option>
+          <option>Physics Lab</option>
+          <option>Chemistry Lab</option>
+          <option>Electronics Lab</option>
+          <option>Mechanical Lab</option>
+        </select>
+      </div>
+
+      <div id="repairList" class="complaint-list"></div>
+    </section>
+
+    <footer>
+      <span>© 2026 LabCare · College Multi-Lab Support System</span>
+    </footer>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Admin", "Lab Staff"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="repairs.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Laboratories</title>
+<link rel="stylesheet" href="admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">L</span>
+      <span>LabCare<small>MULTI-LAB SYSTEM</small></span>
+    </a>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <nav class="side-nav">
+      <a href="index.html" class="nav-link" data-roles="Admin"><span>▦</span> Overview</a>
+      <a href="labs.html" class="nav-link active" data-roles="Admin,Lab Staff"><span>▣</span> Laboratories</a>
+      <a href="inventory.html" class="nav-link" data-roles="Admin,Lab Staff"><span>⚙</span> Inventory</a>
+      <a href="repairs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>🛠</span> Repairs</a>
+      <a href="reports.html" class="nav-link" data-roles="Admin"><span>▤</span> Reports</a>
+    </nav>
+
+    <div class="nav-label">USER PORTAL</div>
+    <nav class="side-nav">
+      <a href="report.html" class="nav-link"><span>＋</span> Report Problem</a>
+      <a href="track.html" class="nav-link"><span>◎</span> Track Complaint</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <strong id="sidebarUserName">Lab Admin</strong>
+          <small id="sidebarUserRole">Admin</small>
+        </div>
+      </div>
+      <button type="button" class="logout-btn logout-trigger">← Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <div class="breadcrumb">LabCare / Laboratories</div>
+        <h1>Laboratory Profiles</h1>
+      </div>
+      <div class="header-right">
+        <a href="report.html" class="primary-btn">＋ Report Issue</a>
+      </div>
+    </header>
+
+    <section id="labsGrid" class="cards-grid"></section>
+    <section id="labDetailPanel" class="content-panel"></section>
+
+    <footer>
+      <span>© 2026 LabCare · College Multi-Lab Support System</span>
+    </footer>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Admin", "Lab Staff"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="labs.js"></script>
+</body>
+</html>

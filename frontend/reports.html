@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Reports</title>
+<link rel="stylesheet" href="admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">L</span>
+      <span>LabCare<small>MULTI-LAB SYSTEM</small></span>
+    </a>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <nav class="side-nav">
+      <a href="index.html" class="nav-link" data-roles="Admin"><span>▦</span> Overview</a>
+      <a href="labs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>▣</span> Laboratories</a>
+      <a href="inventory.html" class="nav-link" data-roles="Admin,Lab Staff"><span>⚙</span> Inventory</a>
+      <a href="repairs.html" class="nav-link" data-roles="Admin,Lab Staff"><span>🛠</span> Repairs</a>
+      <a href="reports.html" class="nav-link active" data-roles="Admin"><span>▤</span> Reports</a>
+    </nav>
+
+    <div class="nav-label">USER PORTAL</div>
+    <nav class="side-nav">
+      <a href="report.html" class="nav-link"><span>＋</span> Report Problem</a>
+      <a href="track.html" class="nav-link"><span>◎</span> Track Complaint</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-mini">
+        <div class="avatar" id="sidebarUserAvatar">A</div>
+        <div>
+          <strong id="sidebarUserName">Lab Admin</strong>
+          <small id="sidebarUserRole">Admin</small>
+        </div>
+      </div>
+      <button type="button" class="logout-btn logout-trigger">← Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <div class="breadcrumb">LabCare / Reports</div>
+        <h1>Reports &amp; Analytics</h1>
+      </div>
+      <div class="header-right no-print">
+        <button type="button" onclick="window.print()" class="primary-btn">⎙ Print Report</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top"><span>Total Complaints</span><div class="stat-icon purple">▤</div></div>
+        <h3 id="repTotalCmp">0</h3>
+        <small>All laboratories</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Resolution Rate</span><div class="stat-icon green">✓</div></div>
+        <h3 id="repResRate">0%</h3>
+        <small>Resolved vs total</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Low Stock Alerts</span><div class="stat-icon orange">!</div></div>
+        <h3 id="repShortages">0</h3>
+        <small>Below minimum stock</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>Repairs Completed</span><div class="stat-icon blue">🛠</div></div>
+        <h3 id="repTotalRepairs">0</h3>
+        <small id="repTotalCost">Total cost: ₹0</small>
+      </div>
+    </section>
+
+    <section class="analytics-grid">
+      <div class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Complaints by Laboratory</h2>
+            <p>Distribution across all 5 college labs.</p>
+          </div>
+        </div>
+        <div id="labBars" class="bar-list"></div>
+      </div>
+
+      <div class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Priority &amp; Resolution</h2>
+            <p>Urgency and resolved count overview.</p>
+          </div>
+        </div>
+        <div id="priorityBars" class="bar-list"></div>
+      </div>
+    </section>
+
+    <section class="content-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Multi-Lab Summary</h2>
+          <p>Complaints, faulty equipment, stock alerts, and repairs per lab.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Laboratory</th>
+              <th>Total Complaints</th>
+              <th>Open Issues</th>
+              <th>High Priority</th>
+              <th>Faulty Equipment</th>
+              <th>Low Stock</th>
+              <th>Repairs</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 LabCare · College Multi-Lab Support System</span>
+    </footer>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Admin"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="reports.js"></script>
+</body>
+</html>

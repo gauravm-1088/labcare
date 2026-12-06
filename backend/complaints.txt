@@ -1,0 +1,4 @@
+LC1001001|Vaibhav Mishra|Student|Computer Lab|Desktop PC #14|High|Pending|System is not powering on.
+LC1001002|Deepak Jain|Lab Staff|Electronics Lab|Digital Oscilloscope|High|In Progress|Channel 2 probe connector is loose.
+LC1001003|Trilok Yogi|Student|Physics Lab|Optical Bench|Medium|Resolved|Lens holder screw jammed.
+

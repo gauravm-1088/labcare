@@ -1,0 +1,248 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Report Complaint</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="form-navbar">
+  <a href="index.html" class="form-brand">
+    <span class="brand-icon">L</span>
+    LabCare
+  </a>
+  <nav id="portalNav">
+    <a href="report.html" class="active">Report Problem</a>
+    <a href="track.html">Track Complaint</a>
+  </nav>
+</header>
+
+<main class="form-page">
+
+  <div class="form-intro">
+    <div class="eyebrow">LABORATORY SUPPORT PORTAL</div>
+    <h1>Report a Problem</h1>
+    <p>Help us maintain a safe and functional laboratory. Submit an equipment issue with supporting photo evidence.</p>
+    <div class="intro-tags">
+      <span>✓ Students</span>
+      <span>✓ Laboratory Staff</span>
+      <span>✓ Photo Verification</span>
+    </div>
+  </div>
+
+  <form id="complaintForm" class="main-form">
+
+    <div id="roleSection" class="form-section">
+      <div class="section-heading">
+        <span class="step-number">01</span>
+        <div>
+          <h2>Who is reporting?</h2>
+          <p>Select your role to continue.</p>
+        </div>
+      </div>
+
+      <div class="role-options">
+        <label class="role-card">
+          <input type="radio" name="roleChoice" value="Student"
+            onchange="document.getElementById('userRole').value=this.value; document.getElementById('userRole').dispatchEvent(new Event('change'));">
+          <span class="role-symbol">🎓</span>
+          <strong>Student</strong>
+          <small>Report as a college student</small>
+        </label>
+
+        <label class="role-card">
+          <input type="radio" name="roleChoice" value="Lab Staff"
+            onchange="document.getElementById('userRole').value=this.value; document.getElementById('userRole').dispatchEvent(new Event('change'));">
+          <span class="role-symbol">🧑‍🔬</span>
+          <strong>Laboratory Staff</strong>
+          <small>Report as laboratory personnel</small>
+        </label>
+      </div>
+
+      <select id="userRole" class="role-hidden" required>
+        <option value="">Choose role</option>
+        <option value="Student">Student</option>
+        <option value="Lab Staff">Lab Staff</option>
+      </select>
+    </div>
+
+    <div id="studentFields" class="form-section" hidden>
+      <div class="section-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2>Student Information</h2>
+          <p>Enter your academic details.</p>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="studentName">Full Name *</label>
+          <input id="studentName" type="text"
+            placeholder="Enter full name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="rollNumber">Roll Number *</label>
+          <input id="rollNumber" type="text"
+            placeholder="Enter roll number" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="course">Course *</label>
+          <input id="course" type="text"
+            placeholder="e.g. B.Tech CSE" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="year">Academic Year *</label>
+          <select id="year">
+            <option value="">Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="staffFields" class="form-section" hidden>
+      <div class="section-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2>Staff Information</h2>
+          <p>Enter your employment details.</p>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="staffName">Full Name *</label>
+          <input id="staffName" type="text"
+            placeholder="Enter full name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="employeeID">Employee ID *</label>
+          <input id="employeeID" type="text"
+            placeholder="Enter employee ID" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="designation">Designation *</label>
+          <input id="designation" type="text"
+            placeholder="e.g. Lab Assistant" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="department">Department *</label>
+          <input id="department" type="text"
+            placeholder="Enter department" maxlength="60">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="step-number">03</span>
+        <div>
+          <h2>Equipment & Laboratory Details</h2>
+          <p>Tell us where the issue has occurred.</p>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="lab">Laboratory *</label>
+          <select id="lab" required>
+            <option value="">Select laboratory</option>
+            <option>Computer Lab</option>
+            <option>Physics Lab</option>
+            <option>Chemistry Lab</option>
+            <option>Electronics Lab</option>
+            <option>Mechanical Lab</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="equipment">Equipment Name *</label>
+          <input id="equipment" type="text"
+            placeholder="e.g. Desktop Computer" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="category">Problem Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Equipment Damage</option>
+            <option>Not Working</option>
+            <option>Electrical Problem</option>
+            <option>Software Problem</option>
+            <option>Maintenance Required</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="priority">Priority *</label>
+          <select id="priority" required>
+            <option value="">Select priority</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Describe the Problem *</label>
+        <textarea id="description" rows="5"
+          placeholder="Explain what happened, which equipment is affected and any other useful details..."
+          minlength="10" maxlength="1000" required></textarea>
+        <small>Minimum 10 characters. Maximum 1000 characters.</small>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-heading">
+        <span class="step-number">04</span>
+        <div>
+          <h2>Photo Evidence</h2>
+          <p>A photo is required to submit your complaint.</p>
+        </div>
+      </div>
+
+      <label class="photo-upload" for="photo">
+        <span class="upload-symbol">↑</span>
+        <strong>Click to upload a photo</strong>
+        <span>Choose an image of the equipment or problem</span>
+        <small>JPG, PNG, WEBP · Maximum 2 MB</small>
+        <input type="file" id="photo"
+          accept="image/jpeg,image/png,image/webp" required>
+      </label>
+
+      <img id="photoPreview" class="photo-preview"
+        alt="Selected complaint photo">
+    </div>
+
+    <div class="submit-area">
+      <p>By submitting, you confirm that the information provided is correct.</p>
+      <button type="submit" id="submitBtn">
+        Submit Complaint <span>→</span>
+      </button>
+      <div id="message" role="status"></div>
+    </div>
+
+  </form>
+</main>
+
+<footer class="form-footer">
+  © 2026 LabCare · College Laboratory Support System
+</footer>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Student", "Lab Staff", "Admin"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabCare | Track Complaint</title>
+<link rel="stylesheet" href="track.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="track-navbar">
+  <a href="index.html" class="track-brand">
+    <span class="brand-icon">L</span>
+    LabCare
+  </a>
+  <nav id="portalNav">
+    <a href="report.html">Report Problem</a>
+    <a href="track.html" class="active">Track Complaint</a>
+  </nav>
+</header>
+
+<main class="track-page">
+
+  <section class="track-hero">
+    <span class="hero-tag">COMPLAINT SUPPORT CENTER</span>
+    <h1>Track Your Complaint</h1>
+    <p>Stay updated on your laboratory complaint. Enter your unique Complaint ID to view its current progress.</p>
+  </section>
+
+  <section class="track-search-card">
+    <div class="search-heading">
+      <div class="search-icon">⌕</div>
+      <div>
+        <h2>Find Your Complaint</h2>
+        <p>Enter the ID received after submitting your complaint.</p>
+      </div>
+    </div>
+
+    <form id="trackForm">
+      <label for="complaintID">Complaint ID</label>
+      <div class="track-input-row">
+        <input id="complaintID" type="text"
+          placeholder="e.g. LC1234567890" required>
+        <button type="submit">Track Complaint →</button>
+      </div>
+    </form>
+
+    <small class="search-hint">Your Complaint ID is required to view the record.</small>
+    <div id="myComplaintsBar" class="my-complaints-bar"></div>
+  </section>
+
+  <section id="result" class="track-result"></section>
+
+  <section class="help-card">
+    <div class="help-icon">?</div>
+    <div>
+      <h3>Need help?</h3>
+      <p>Make sure you enter the correct Complaint ID. You can find it in the confirmation message shown after submission.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="track-footer">
+  © 2026 LabCare · College Laboratory Support System
+</footer>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+  const currentUser = requireRole(["Student", "Lab Staff", "Admin"]);
+  if (currentUser) applyRoleUI(currentUser);
+</script>
+<script src="track.js"></script>
+</body>
+</html>
+
